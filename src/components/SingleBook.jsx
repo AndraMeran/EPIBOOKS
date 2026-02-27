@@ -4,25 +4,36 @@ import Button from 'react-bootstrap/Button';
 import { useState } from 'react';
 import CommentArea from './CommentArea';
 
-function SingleBook({ book }) {
-    const [selected, setSelected] = useState(false)
-
-
-    const selectBook = (event) => {
-        setSelected(!selected)
-    }
+function SingleBook({ book, selectBook, selected }) {
+    console.log(selected)
 
     return (
         <Col sm={6} md={4} lg={3}>
-            <Card>
-                <Card.Img variant="top" src={book.img} onClick={selectBook} className={selected ? 'border border-3 border-danger' : ''} />
-                <Card.Body>
-                    <Card.Title>{book.title}</Card.Title>
-                    <Card.Text>
+            <Card
+                className={`h-100 shadow-sm book-card ${selected == book.asin ? "border border-2 border-danger" : ""
+                    } `}
+            >
+                <Card.Img
+                    variant="top"
+                    src={book.img}
+                    onClick={() => selectBook(book)}
+                    className="book-img"
+                />
+
+                <Card.Body className="d-flex flex-column">
+                    <Card.Title className="fs-6">{book.title}</Card.Title>
+
+                    <Card.Text className="text-muted mb-3">
                         € {book.price}
                     </Card.Text>
-                    <Button variant="primary">Go somewhere</Button>
-                    {selected && <CommentArea book={book} />}
+
+                    <div className="mt-auto">
+                        <Button className="btn-card" variant="outline-secondary" size="sm">
+                            Dettagli
+                        </Button>
+                    </div>
+
+
                 </Card.Body>
             </Card>
         </Col>

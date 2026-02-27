@@ -1,43 +1,58 @@
-import books from '../data/romance.json'
+// import books from '../data/romance.json'
 import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
+import { Row, Col } from 'react-bootstrap';
 import SingleBook from './SingleBook';
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 import { useState } from 'react';
+import CommentArea from './CommentArea';
 
 
 
-function AllTheBooks() {
-    const [search, setSearch] = useState('')
-    const [filteredBooks, setFilteredBooks] = useState(books)
+function AllTheBooks({ filteredBooks }) {
 
-    //le funzioni dentro i componenti si scivono dopo gli stati e prima di return 
-    //dentro i componenti è meglio scrivere le funzioni in forma arrow function
-    const filterBooks = (event) => {
-        //console.log(event.target.value)
-        setSearch(event.target.value)
-        const bookArray = books.filter((book) => book.title.toLowerCase().includes(event.target.value.toLowerCase().trim()))
-        setFilteredBooks(bookArray)
+    const [selected, setSelected] = useState()
+
+
+    const selectBook = (book) => {
+        setSelected(book.asin)
     }
+    // const [search, setSearch] = useState('')
+    // const [filteredBooks, setFilteredBooks] = useState(books)
+
+    // //le funzioni dentro i componenti si scivono dopo gli stati e prima di return 
+    // //dentro i componenti è meglio scrivere le funzioni in forma arrow function
+    // const filterBooks = (event) => {
+    //     //console.log(event.target.value)
+    //     setSearch(event.target.value)
+    //     const bookArray = books.filter((book) => book.title.toLowerCase().includes(event.target.value.toLowerCase().trim()))
+    //     setFilteredBooks(bookArray)
+    // }
 
 
     return (
-        <Container>
-            <InputGroup className="mb-3">
+        <Container className="py-4">
 
-                <Form.Control
-                    placeholder="Cerca"
-                    onKeyUp={filterBooks}
-                //si può usare anche onChange al posto di onKeyUp
-                />
-            </InputGroup>
             <Row>
-                {filteredBooks.map((myBook) => (
-                    <SingleBook key={myBook.asin} book={myBook} />
-                ))}
+                <Col sm={8}>
+                    <h1 className="text-center mb-4 fw-semibold"> </h1>
+
+                    <Row className="g-4">
+                        {filteredBooks.map((myBook) => (
+                            <SingleBook key={myBook.asin} book={myBook} selected={selected} selectBook={selectBook} />
+                        ))}
+                    </Row>
+                </Col>
+
+                <Col sm={4}>
+                    {selected && <CommentArea asin={selected} />}
+                </Col>
             </Row>
+
+
+
         </Container>
     )
 }
+
 export default AllTheBooks
