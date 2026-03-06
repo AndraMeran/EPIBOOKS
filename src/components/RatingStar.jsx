@@ -1,4 +1,4 @@
-import React from "react";
+
 import './RatingStar.css';
 
 function RatingStar({ rate, maxStars = 5 }) {

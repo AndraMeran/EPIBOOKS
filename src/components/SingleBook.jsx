@@ -3,16 +3,19 @@ import Card from 'react-bootstrap/Card';
 import Button from 'react-bootstrap/Button';
 import { useState } from 'react';
 import CommentArea from './CommentArea';
+import { useNavigate } from 'react-router';
 
 function SingleBook({ book, selectBook, selected }) {
-    console.log(selected)
+    // console.log(selected)
+    const navigate = useNavigate()
 
     return (
         <Col sm={6} md={4} lg={3}>
             <Card
                 className={`h-100 shadow-sm book-card ${selected == book.asin ? "border border-2 border-danger" : ""
                     } `}
-            >
+                data-testid='bookCard'>
+
                 <Card.Img
                     variant="top"
                     src={book.img}
@@ -28,7 +31,7 @@ function SingleBook({ book, selectBook, selected }) {
                     </Card.Text>
 
                     <div className="mt-auto">
-                        <Button className="btn-card" variant="outline-secondary" size="sm">
+                        <Button onClick={() => navigate(`/${book.asin}`)} className="btn-card" variant="outline-secondary" size="sm">
                             Dettagli
                         </Button>
                     </div>

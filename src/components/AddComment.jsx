@@ -4,7 +4,7 @@ import { Form } from "react-bootstrap"
 import { Col } from "react-bootstrap"
 import { Button } from "react-bootstrap"
 
-function AddComment({ asin }) {
+function AddComment({ asin, fetchComments }) {
     const [formData, setFormData] = useState({
         comment: '',
         rate: '',
@@ -26,17 +26,22 @@ function AddComment({ asin }) {
     }, [formData])
     const handleSubmit = async (event) => {
         event.preventDefault()
+
         try {
             const response = await fetch(
-                `https://striveschool-api.herokuapp.com/api/books/${asin}/comments`, {
-                headers: {
-                    "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTc5MjI4YmY1Y2I1ZDAwMTU0ZjQzNjQiLCJpYXQiOjE3NzE2MTM4NjYsImV4cCI6MTc3MjgyMzQ2Nn0.QZccXpoJigb-lru2_XUEdQZeeDia9HOEFLq_1w-P6oQ",
-                    "Content-Type:": "application/json"
-                },
-                method: 'POST',
-                body: JSON.stringify(formData)
-            })
+                `https://striveschool-api.herokuapp.com/api/comments`,
+                {
+                    headers: {
+                        Authorization:
+                            "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTc5MjI4YmY1Y2I1ZDAwMTU0ZjQzNjQiLCJpYXQiOjE3NzI4Mjk0MjIsImV4cCI6MTc3NDAzOTAyMn0.eK_larHM7acPf61OhlxJda5e_aHD75RJvPVpB-0nZ_Q",
 
+                        "Content-Type": "application/json"
+                    },
+                    method: 'POST',
+                    body: JSON.stringify(formData)
+                },
+            );
+            fetchComments()
         } catch (error) {
             console.log(error)
         }

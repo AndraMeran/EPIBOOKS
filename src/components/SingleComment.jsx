@@ -6,7 +6,8 @@ function SingleComment({ comment }) {
     const maxStars = 5;
     return (
         <div>
-            <ListGroup.Item className="comment-card">
+            <ListGroup.Item data-testid='commento'
+                className="comment-card">
                 <div className="comment-author">{comment.author}</div>
                 <div className="comment-text">{comment.comment}</div>
                 <RatingStar rate={comment.rate} />
