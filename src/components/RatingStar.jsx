@@ -1,5 +1,4 @@
 
-import './RatingStar.css';
 
 function RatingStar({ rate, maxStars = 5 }) {
     return (

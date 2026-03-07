@@ -6,6 +6,7 @@ import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 import { useState } from 'react';
 import CommentArea from './CommentArea';
+import DefaultSidebar from './DefaultSidebar';
 
 
 
@@ -33,7 +34,7 @@ function AllTheBooks({ filteredBooks }) {
     return (
         <Container className="py-4">
 
-            <Row>
+            <Row className="align-items-start">
                 <Col sm={8}>
                     <h1 className="text-center mb-4 fw-semibold"> </h1>
 
@@ -44,8 +45,14 @@ function AllTheBooks({ filteredBooks }) {
                     </Row>
                 </Col>
 
-                <Col sm={4}>
-                    {selected && <CommentArea asin={selected} />}
+
+                <Col sm={4} className="d-flex flex-column">
+                    {/* {selected && <CommentArea asin={selected} />} */}
+                    {selected ? (
+                        <CommentArea asin={selected} />
+                    ) : (
+                        <DefaultSidebar />
+                    )}
                 </Col>
             </Row>
 

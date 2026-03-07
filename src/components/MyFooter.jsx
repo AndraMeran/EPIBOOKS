@@ -39,7 +39,7 @@ function MyFooter() {
 
                 <Row className="mt-3">
                     <Col className="text-center">
-                        &copy; 2026 Andra Jewels. All rights reserved.
+                        &copy; 2026 Andra Epibooks. All rights reserved.
                     </Col>
                 </Row>
             </Container>

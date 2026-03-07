@@ -31,7 +31,7 @@ function MyNav({ setFilteredBooks }) {
                     <Nav.Link className="link-navbar" href="#pricing">Browse</Nav.Link>
                 </Nav>
 
-                <button onClick={toggleTheme}>Cambia Tema</button>
+                {/* <button onClick={toggleTheme}>Cambia Tema</button> */}
 
                 <InputGroup style={{ maxWidth: "260px" }}>
                     <Form.Control

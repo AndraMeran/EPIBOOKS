@@ -20,10 +20,14 @@ function AddComment({ asin, fetchComments }) {
             [event.target.name]: event.target.value
         })
     }
-
     useEffect(() => {
-        console.log(formData)
-    }, [formData])
+        setFormData((prev) => ({
+            ...prev,
+            elementId: asin
+        }))
+    }, [asin])
+
+
     const handleSubmit = async (event) => {
         event.preventDefault()
 
@@ -41,38 +45,55 @@ function AddComment({ asin, fetchComments }) {
                     body: JSON.stringify(formData)
                 },
             );
-            fetchComments()
+            if (response.ok) {
+                fetchComments()
+                setFormData({
+                    comment: '',
+                    rate: '',
+                    elementId: asin
+                })
+            }
         } catch (error) {
             console.log(error)
         }
     }
 
     return (
-        <Form>
+        <Form onSubmit={handleSubmit}>
             <Row className="mb-3">
                 <Form.Group as={Col} md="12" controlId="comment">
-                    <Form.Label>Comment</Form.Label>
+                    <div className="d-flex justify-content-center">
+                        <h4>Lascia un tuo commento</h4>
+                    </div>
+
+                    <Form.Label className="mt-3">Comment</Form.Label>
                     <Form.Control
                         required
                         type="text"
-                        placeholder="comment"
+                        placeholder=""
                         name="comment"
+                        value={formData.comment}
                         onChange={handleChange}
                     />
 
                 </Form.Group>
                 <Form.Group as={Col} md="12" controlId="rate">
-                    <Form.Label>Rate</Form.Label>
+                    <Form.Label className="mt-3">Rate</Form.Label>
                     <Form.Control
                         required
-                        type="text"
-                        placeholder="rate"
+                        type="number"
+                        min="1"
+                        max="5"
+                        placeholder=""
                         name="rate"
+                        value={formData.rate}
                         onChange={handleChange}
                     />
 
                 </Form.Group>
-                <Button onClick={handleSubmit} type="submit">Submit form</Button>
+                <div className="d-flex justify-content-center">
+                    <Button className='btn-add-comment w-auto mt-3' type="submit">Aggiungi</Button>
+                </div>
             </Row>
         </Form>
     )

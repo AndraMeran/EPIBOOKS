@@ -23,22 +23,23 @@ function BookDetail() {
     return (
         <>
             {book &&
-                < Container >
-                    <Card >
-                        <Card.Img variant="top" src={book.img} />
+                <Container className="book-detail-container">
+                    <Card className="mb-4 shadow-sm">
+                        <Card.Img
+                            variant="top"
+                            src={book.img}
+                            className="book-detail-img"
+                        />
                         <Card.Body>
-                            <Card.Title className="fs-6">{book.title}</Card.Title>
-
+                            <Card.Title className="fs-5">{book.title}</Card.Title>
                             <Card.Text className="text-muted mb-3">
                                 € {book.price}
                             </Card.Text>
                         </Card.Body>
                     </Card>
 
-
                     <CommentArea asin={book.asin} />
-                </Container >
-
+                </Container>
             }
         </>
 

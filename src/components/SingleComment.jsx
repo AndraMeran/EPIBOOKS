@@ -1,6 +1,6 @@
 import { ListGroup } from "react-bootstrap"
 import RatingStar from "./RatingStar"
-import './CommentArea.css'
+
 
 function SingleComment({ comment }) {
     const maxStars = 5;

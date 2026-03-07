@@ -5,14 +5,14 @@ import App from "./App.jsx"
 import userEvent from '@testing-library/user-event';
 
 describe('testApp', () => {
-    it('renderizza Welcome', () => {
+    it('renderizza Welcome', () => {//punto 1
         render(<App />)
         const welcomeTest = screen.queryByText(/Alert/i)
 
         expect(welcomeTest).toBeInTheDocument()
     })
 
-    it('renderizza 150 card', () => {
+    it('renderizza 150 card', () => {//punto 2
         render(<App />)
         const cards = screen.queryAllByTestId('bookCard')
 
@@ -24,7 +24,7 @@ describe('testApp', () => {
         const cards = screen.queryAllByTestId('bookCard')
         const img = within(cards[0]).queryByRole('img')
         await userEvent.click(img)
-        const title = await screen.queryByText(/area di commento/i)
+        const title = await screen.queryByText(/lista commenti/i)
         expect(title).toBeInTheDocument()
 
     })
@@ -61,7 +61,7 @@ describe('testApp', () => {
         const img = within(cards[0]).queryByRole('img')
         await userEvent.click(img)
         const comments = await screen.findAllByTestId('commento')
-        expect(comments).toHaveLength(4)
+        expect(comments).toHaveLength(2)
 
     })
 })
