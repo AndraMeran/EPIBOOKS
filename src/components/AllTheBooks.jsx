@@ -18,18 +18,6 @@ function AllTheBooks({ filteredBooks }) {
     const selectBook = (book) => {
         setSelected(book.asin)
     }
-    // const [search, setSearch] = useState('')
-    // const [filteredBooks, setFilteredBooks] = useState(books)
-
-    // //le funzioni dentro i componenti si scivono dopo gli stati e prima di return 
-    // //dentro i componenti è meglio scrivere le funzioni in forma arrow function
-    // const filterBooks = (event) => {
-    //     //console.log(event.target.value)
-    //     setSearch(event.target.value)
-    //     const bookArray = books.filter((book) => book.title.toLowerCase().includes(event.target.value.toLowerCase().trim()))
-    //     setFilteredBooks(bookArray)
-    // }
-
 
     return (
         <Container className="py-4">

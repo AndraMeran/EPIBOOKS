@@ -14,11 +14,7 @@ function Welcome() {
                     </p>
                 </div>
             </div>
-            {/* <Alert className="welcome text-center">
-                <h2>Benvenuto nella mia libreria</h2>
-                <p className="text-center text-muted">Scopri i nostri libri e lascia una recensione nella sezione commenti.</p>
 
-            </Alert> */}
         </>
     )
 }

@@ -11,6 +11,8 @@ import { BrowserRouter, Routes, Route } from 'react-router';
 import NotFound from './pages/NotFound.jsx';
 import BookDetail from './pages/BookDetail.jsx';
 import ThemeContextProvider from './context/ThemeContextProvider.jsx'
+import BackToTop from './components/BackToTop';
+
 
 
 
@@ -22,16 +24,17 @@ function App() {
   return (
     <>
       <ThemeContextProvider>
-        <MyNav setFilteredBooks={setFilteredBooks} />
 
         <BrowserRouter>
+          <MyNav setFilteredBooks={setFilteredBooks} />
           <Routes>
             <Route path="/" element={<>
               <Welcome />
 
               <AllTheBooks filteredBooks={filteredBooks} />
             </>} />
-            <Route path="/:asin" element={<BookDetail />} />
+
+            <Route path="/book/:asin" element={<BookDetail />} />
 
 
             <Route path="*" element={<NotFound />} />
@@ -40,7 +43,7 @@ function App() {
 
         </BrowserRouter>
 
-
+        <BackToTop />
         <MyFooter />
       </ThemeContextProvider>
     </>

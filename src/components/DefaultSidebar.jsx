@@ -24,7 +24,7 @@ function DefaultSidebar() {
                 </ul>
 
                 <p className="text-default-sidebar mt-4">
-                    “Ogni libro è un’avventura: scegli il tuo prossimo viaggio a sinistra!”
+                    “Ogni libro è un’avventura: scegli il tuo prossimo viaggio!”
                 </p>
             </Card.Body>
         </Card>

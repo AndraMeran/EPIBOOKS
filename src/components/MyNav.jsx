@@ -9,6 +9,7 @@ import InputGroup from 'react-bootstrap/InputGroup';
 import Button from 'react-bootstrap/Button';
 import { useContext } from "react";
 import { ThemeContext } from "../context/ThemeContextProvider";
+import ButtonGroup from 'react-bootstrap/ButtonGroup';
 
 
 function MyNav({ setFilteredBooks }) {
@@ -42,6 +43,25 @@ function MyNav({ setFilteredBooks }) {
                         <i className="bi bi-search"></i>
                     </Button>
                 </InputGroup>
+                <div className="d-flex align-items-center ms-3 gap-2">
+
+                    <Button variant="outline-light" size="sm">
+                        <i className="bi bi-heart"></i>
+                    </Button>
+
+                    <Button variant="outline-light" size="sm">
+                        <i className="bi bi-person"></i>
+                    </Button>
+
+                    <Button variant="outline-light" size="sm">
+                        <i className="bi bi-cart"></i>
+                    </Button>
+                    <Button variant="light" size="sm">
+                        Login
+                    </Button>
+
+
+                </div>
             </Container>
         </Navbar>
 

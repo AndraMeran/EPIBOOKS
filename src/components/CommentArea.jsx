@@ -3,10 +3,13 @@ import AddComment from "./AddComment"
 import { useEffect, useState } from "react"
 
 
+
 function CommentArea({ asin }) {
     const [comments, setComments] = useState([])
 
+
     const fetchComments = async () => {
+
         try {
             const response = await fetch(
                 `https://striveschool-api.herokuapp.com/api/books/${asin}/comments`, {
@@ -22,6 +25,7 @@ function CommentArea({ asin }) {
     }
 
 
+
     useEffect(() => { fetchComments() }, [asin])
     return (
         <>
@@ -33,6 +37,8 @@ function CommentArea({ asin }) {
                 </div>
 
             </div>
+
+
         </>
     )
 }

@@ -31,7 +31,12 @@ function SingleBook({ book, selectBook, selected }) {
                     </Card.Text>
 
                     <div className="d-flex justify-content-center mt-auto">
-                        <Button onClick={() => navigate(`/${book.asin}`)} className="btn-card" variant="outline-secondary" size="sm">
+
+                        <Button
+                            onClick={() => navigate(`/book/${book.asin}`)}
+                            className="btn-card"
+                            variant="outline-secondary"
+                            size="sm">
                             Dettagli
                         </Button>
                     </div>
